@@ -27,6 +27,9 @@ namespace Vanga_IoanFlorin_Lab2.Pages.BookPages
             var book = await _context.Book
                 .Include(b => b.Author)
                 .Include(b => b.Publisher)
+                .Include(b => b.BookCategories!)
+                    .ThenInclude(bc => bc.Category)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (book == null)
             {
