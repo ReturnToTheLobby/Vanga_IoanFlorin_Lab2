@@ -27,6 +27,8 @@ namespace Vanga_IoanFlorin_Lab2.Models
 
         public Publisher? Publisher { get; set; } //navigation property
 
+        public ICollection<Borrowing>? Borrowings { get; set; }
+
         [Display(Name = "Categories")]
         public ICollection<BookCategory>? BookCategories { get; set; }
     }
