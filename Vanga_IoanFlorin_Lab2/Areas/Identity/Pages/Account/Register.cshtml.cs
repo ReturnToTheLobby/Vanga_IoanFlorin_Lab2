@@ -132,6 +132,9 @@ namespace Vanga_IoanFlorin_Lab2.Areas.Identity.Pages.Account
                 {
                     _logger.LogInformation("User created a new account with password.");
 
+                    // Orice utilizator nou primeste rolul User
+                    var role = await _userManager.AddToRoleAsync(user, "User");
+
                     // Salvam adresa de email si in tabelul Member
                     Member = new Member { Email = Input.Email };
                     _context.Member.Add(Member);
